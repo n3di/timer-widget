@@ -1,0 +1,70 @@
+.stage {
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Zabij globalny reset typu img, video { max-width:100% } */
+.stage video {
+  max-width: none !important;
+  height: auto;
+  display: block;
+}
+
+.video {
+  width: 100vw; /* szerokość jak okno */
+  height: auto;
+}
+
+/* Pasek na dole, centrowanie w poziomie */
+.wrapper {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  display: flex;
+  justify-content: center;
+
+  transform: translateY(130%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.in {
+  animation: slideUp 450ms cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+}
+
+.hold {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.out {
+  animation: slideDown 450ms cubic-bezier(0.4, 0, 0.8, 0.2) forwards;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(130%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(130%);
+    opacity: 0;
+  }
+}
